@@ -1,0 +1,240 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px 15px;
+    background-color: #eeeeee;
+    color: #222222;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #bbbbbb;
+    border-radius: 6px;
+}
+
+h1 {
+    margin: 0 0 10px;
+    font-size: 26px;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+.note, .counter {
+    margin: 6px 0;
+    color: #555555;
+    font-size: 14px;
+}
+
+.theme-switch {
+    margin: 18px 0;
+}
+
+.form-group {
+    margin: 0 0 16px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+input:not([type="radio"]):not([type="checkbox"]), select, textarea {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    border: 2px solid #aaaaaa;
+    border-radius: 4px;
+    background-color: white;
+    color: #222222;
+    font: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #276b9e;
+    outline: 2px solid #a1c8e4;
+    outline-offset: 1px;
+}
+
+.invalid {
+    border-color: #c62828 !important;
+}
+
+.valid {
+    border-color: #27813e !important;
+}
+
+input[type="checkbox"].invalid {
+    outline: 2px solid #c62828;
+    outline-offset: 2px;
+}
+
+.error {
+    display: block;
+    margin-top: 4px;
+    color: #b52222;
+    font-size: 14px;
+}
+
+.error:empty {
+    display: none;
+}
+
+.counter {
+    text-align: right;
+}
+
+.counter.warning {
+    color: #a85900;
+    font-weight: bold;
+}
+
+fieldset {
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #bbbbbb;
+    border-radius: 4px;
+}
+
+.choice {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+}
+
+.choice input {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+button {
+    padding: 9px 12px;
+    border: 1px solid #999999;
+    border-radius: 4px;
+    background-color: #dddddd;
+    color: #222222;
+    font: inherit;
+    cursor: pointer;
+}
+
+#submitBtn {
+    background-color: #b8d8eb;
+}
+
+button:hover, #submitBtn:hover {
+    background-color: #b7c5ce;
+}
+
+button:focus-visible {
+    outline: 2px solid #276b9e;
+    outline-offset: 2px;
+}
+
+.star {
+    padding: 0 5px;
+    border: 0;
+    background-color: transparent;
+    color: #707070;
+    font-size: 30px;
+}
+
+.star.selected {
+    color: #a85900;
+}
+
+.success-card, .preview-card {
+    margin-top: 20px;
+    padding: 12px;
+    border: 1px solid #999999;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+}
+
+.success-card {
+    border-color: #27813e;
+    background-color: #edf6ee;
+}
+
+.preview-card {
+    background-color: #f3f3f3;
+}
+
+.card-message {
+    white-space: pre-wrap;
+}
+
+body.dark {
+    color-scheme: dark;
+    background-color: #222222;
+    color: white;
+}
+
+body.dark .container {
+    background-color: #333333;
+}
+
+body.dark input:not([type="radio"]):not([type="checkbox"]),
+body.dark select, body.dark textarea, body.dark button {
+    background-color: #444444;
+    color: white;
+}
+
+body.dark input::placeholder, body.dark textarea::placeholder {
+    color: #bbbbbb;
+    opacity: 1;
+}
+
+body.dark #submitBtn {
+    background-color: #385d75;
+}
+
+body.dark button:hover, body.dark #submitBtn:hover {
+    background-color: #555555;
+}
+
+body.dark .note, body.dark .counter {
+    color: #cccccc;
+}
+
+body.dark .error { color: #ffaaaa; }
+body.dark .counter.warning, body.dark .star.selected { color: #ffbd66; }
+body.dark .star { background-color: transparent; color: #cccccc; }
+body.dark .valid { border-color: #65be7b !important; }
+body.dark .success-card { background-color: #2d4433; border-color: #65be7b; }
+body.dark .preview-card { background-color: #3a3a3a; }
+
+@media (max-width: 400px) {
+    body { 
+        padding: 12px; 
+    }
+    .container { 
+        padding: 14px; 
+    }
+    h1 { 
+        font-size: 23px; 
+    }
+    .buttons button { 
+        width: 100%;
+     }
+}

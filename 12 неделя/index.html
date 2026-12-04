@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Campus Feedback</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <h1>Digital Campus Feedback</h1>
+        <p>Ваше мнение помогает нам стать лучше!</p>
+        <p class="note">Учебная форма: обращение остаётся в браузере и никуда не отправляется.</p>
+
+        <div class="theme-switch">
+            <label for="theme">Тема оформления</label>
+            <select id="theme">
+                <option value="light">Светлая</option>
+                <option value="dark">Тёмная</option>
+            </select>
+        </div>
+
+        <form id="feedbackForm" novalidate>
+            <p class="note">Поля со знаком * обязательны.</p>
+
+            <div class="form-group">
+                <label for="username">Ваше имя *</label>
+                <input type="text" id="username" name="username" autocomplete="name"
+                    placeholder="Введите имя" aria-describedby="nameError" required>
+                <small class="error" id="nameError" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Электронная почта *</label>
+                <input type="email" id="email" name="email" autocomplete="email"
+                    placeholder="example@mail.com" aria-describedby="emailError" required>
+                <small class="error" id="emailError" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="topic">Тема обращения *</label>
+                <select id="topic" name="topic" aria-describedby="topicError" required>
+                    <option value="">Выберите тему</option>
+                    <option value="idea">Предложение</option>
+                    <option value="problem">Сообщить об ошибке</option>
+                    <option value="question">Вопрос</option>
+                    <option value="review">Отзыв</option>
+                </select>
+                <small class="error" id="topicError" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Ваше сообщение *</label>
+                <textarea id="message" name="message" rows="5" maxlength="500"
+                    placeholder="Опишите вашу идею или проблему..."
+                    aria-describedby="messageHelp messageError" required></textarea>
+                <p class="note" id="messageHelp">От 20 до 500 символов без пробелов по краям.</p>
+                <p class="counter"><span id="charCount">0</span> / 500 символов</p>
+                <small class="error" id="messageError" aria-live="polite"></small>
+            </div>
+
+            <fieldset class="form-group">
+                <legend>Способ связи</legend>
+                <label class="choice">
+                    <input type="radio" name="contact" value="email" checked>
+                    Ответить по электронной почте
+                </label>
+                <label class="choice">
+                    <input type="radio" name="contact" value="none">
+                    Ответ не требуется
+                </label>
+            </fieldset>
+
+            <fieldset class="form-group">
+                <legend>Оценка сервиса (необязательно)</legend>
+                <div class="stars" role="group" aria-label="Оценка от 1 до 5 звёзд">
+                    <button type="button" class="star" data-rating="1" aria-label="1 из 5" aria-pressed="false">★</button>
+                    <button type="button" class="star" data-rating="2" aria-label="2 из 5" aria-pressed="false">★</button>
+                    <button type="button" class="star" data-rating="3" aria-label="3 из 5" aria-pressed="false">★</button>
+                    <button type="button" class="star" data-rating="4" aria-label="4 из 5" aria-pressed="false">★</button>
+                    <button type="button" class="star" data-rating="5" aria-label="5 из 5" aria-pressed="false">★</button>
+                </div>
+                <p id="ratingText" class="note" aria-live="polite">Оценка не выбрана.</p>
+            </fieldset>
+
+            <div class="form-group">
+                <label class="choice" for="agreement">
+                    <input type="checkbox" id="agreement" name="agreement"
+                        aria-describedby="agreementError" required>
+                    Согласен(на) на обработку данных *
+                </label>
+                <small class="error" id="agreementError" aria-live="polite"></small>
+            </div>
+
+            <div class="buttons">
+                <button type="submit" id="submitBtn">Отправить обращение</button>
+                <button type="button" id="previewBtn">Предпросмотр</button>
+            </div>
+        </form>
+
+        <div id="preview" aria-live="polite"></div>
+        <div id="result" aria-live="polite"></div>
+        <noscript>Включите JavaScript, чтобы проверять поля и подготавливать обращения.</noscript>
+    </main>
+</body>
+</html>
